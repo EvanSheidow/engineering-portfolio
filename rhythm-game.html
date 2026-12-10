@@ -13,7 +13,7 @@
   <a class="skip-link" href="#main">Skip to project</a>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Evan Sheidow Engineering home"><span class="brand-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Evan Sheidow Engineering</a>
-    <nav aria-label="Project sections"><a href="#demo">Demo</a><a href="#build">The build</a><a href="#development">How it works</a></nav>
+    <nav aria-label="Project sections"><a href="#demo">Demo</a><a href="#build">Hardware</a><a href="#communication">Communication</a><a href="#development">How it works</a></nav>
   </header>
 
   <main id="main">
@@ -40,12 +40,12 @@
 
     <section class="demo-section print-page" id="demo" aria-labelledby="demo-title">
       <div class="content-width">
-        <div class="section-heading"><p class="eyebrow">See it working</p><h2 id="demo-title">The prototype in action.</h2><p>The recorded demonstration shows the physical build. The phone screenshot captures the ESP32 scoreboard.</p></div>
+        <div class="section-heading"><p class="eyebrow">See it working</p><h2 id="demo-title">The prototype in action.</h2><p>The full demonstration follows the physical build and the ESP32 webpage. The phone screenshot shows another view of the scoreboard.</p></div>
         <div class="demo-grid">
           <figure class="video-figure">
-            <div class="video-shell screen-only"><video id="demo-video" controls playsinline preload="metadata" poster="assets/demo-poster.jpg" aria-label="Video demonstration of the STM32 and ESP32 rhythm game"><source src="assets/demo.mp4" type="video/mp4">Your browser does not support embedded video. <a href="assets/demo.mp4">Open the demonstration video</a>.</video></div>
+            <div class="video-shell screen-only"><video id="demo-video" controls playsinline preload="metadata" poster="assets/demo-poster.jpg" aria-label="Video demonstration of the STM32 and ESP32 rhythm game"><source src="assets/demo-full.mp4" type="video/mp4">Your browser does not support embedded video. <a href="assets/demo-full.mp4">Open the demonstration video</a>.</video></div>
             <div class="print-only printed-video"><img src="assets/demo-poster.jpg" alt="Still frame from the recorded rhythm-game demonstration"><p><strong>Video demonstration</strong><br>Open the website and select the video to play the recording.</p></div>
-            <figcaption><span id="video-length">56 sec</span>. Hardware demonstration, trimmed to keep the focus on the prototype. Original audio retained. <a class="screen-only" href="assets/demo.mp4" download>Download video</a></figcaption>
+            <figcaption><span id="video-length">1 min 32 sec</span>. Full recording, with background editor windows covered and original audio retained. <a class="screen-only" href="assets/demo-full.mp4" download>Download video</a></figcaption>
           </figure>
           <div class="demo-side">
             <figure class="phone-figure"><img src="assets/website.png" width="1179" height="2556" alt="Phone screenshot of the local ESP32 webpage showing score 22 and tempo 91 BPM"><figcaption>Actual webpage capture: 22 points at 91 BPM.</figcaption></figure>
@@ -75,6 +75,58 @@
       </div>
     </section>
 
+    <section class="communication-section print-page" id="communication" aria-labelledby="communication-title">
+      <div class="content-width">
+        <div class="section-heading">
+          <p class="eyebrow">How the boards communicate</p>
+          <h2 id="communication-title">From a button press to the browser.</h2>
+          <p>The STM32 handles the physical game. The ESP32 receives a copy of its latest statistics and turns them into a local webpage.</p>
+        </div>
+
+        <div class="system-flow communication-flow" role="img" aria-label="The STM32 calculates score and tempo, sends a serial message over UART about once per second, and the ESP32 stores the latest complete values. A browser refresh requests the ESP32's scoreboard page over Wi-Fi.">
+          <div class="system-node main-node"><strong>STM32</strong><span>Calculate score and tempo</span></div>
+          <span class="flow-line" aria-hidden="true"><em>UART</em></span>
+          <div class="system-node"><strong>ESP32</strong><span>Receive and store the statistics</span></div>
+          <span class="flow-line" aria-hidden="true"><em>Wi-Fi</em></span>
+          <div class="system-node"><strong>Browser</strong><span>Refresh to display the latest snapshot</span></div>
+        </div>
+
+        <div class="communication-details">
+          <article>
+            <h3>One message, two values.</h3>
+            <p>About once a second, the STM32 sends the score first and the tempo second. A comma separates the values, and a newline marks the end of the message. Those markers help the ESP32 recognize a complete update and keep score separate from BPM.</p>
+            <p>The ESP32 collects the incoming characters as they arrive. At the end of a message, it separates the two fields and replaces its stored statistics with the newest complete pair.</p>
+          </article>
+          <article>
+            <h3>What happens when I refresh?</h3>
+            <p>The browser sends an HTTP request to the ESP32 over its local Wi-Fi network. The ESP32 builds a webpage using the most recently received score and tempo, then sends that page back to the browser.</p>
+            <p>The physical game keeps running between page refreshes. The board-to-board updates arrive about once a second, while the displayed webpage changes when the player refreshes it.</p>
+          </article>
+        </div>
+
+        <div class="communication-details">
+          <article>
+            <h3>TX connects to RX.</h3>
+            <p>The STM32's transmit pin, PA9, connects to the ESP32's receive pin, GPIO16. Both boards share ground so their electrical signals have a common reference.</p>
+            <p>The serial settings match at both ends: <strong>115200 baud, eight data bits, no parity, and one stop bit.</strong> UART sends the message as a stream of bits without a separate clock wire.</p>
+            <p>A return wire connects ESP32 GPIO17 TX to STM32 PA10 RX. The current scoreboard uses the STM32-to-ESP32 direction to report statistics.</p>
+          </article>
+          <div class="pin-table">
+            <h3>Three links, three jobs.</h3>
+            <table>
+              <thead><tr><th scope="col">Link</th><th scope="col">Connects</th><th scope="col">Carries</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">UART</th><td>STM32 and ESP32</td><td>Score and tempo messages</td></tr>
+                <tr><th scope="row">I2C</th><td>STM32 and OLED</td><td>Local display updates</td></tr>
+                <tr><th scope="row">Wi-Fi + HTTP</th><td>ESP32 and browser</td><td>Scoreboard page requests and responses</td></tr>
+              </tbody>
+            </table>
+            <p class="muted">The ESP32 scoreboard runs on the device's local Wi-Fi network. This public portfolio documents the project through photos, diagrams, and its recorded demo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="development-section print-page" id="development" aria-labelledby="development-title">
       <div class="content-width">
         <div class="section-heading"><p class="eyebrow">How it works</p><h2 id="development-title">Test a signal. Then build the game.</h2><p>I checked the inputs and outputs individually before bringing together the beat timing, scoring, display, and board-to-board messages.</p></div>
@@ -82,9 +134,8 @@
           <article><h3>The first button test</h3><div class="logic-panel" role="img" aria-label="Read the button. If it is released, turn its LED off. If it is pressed, turn its LED on."><div class="logic-step">Read the button</div><div class="logic-decision">Is it pressed?</div><div class="logic-branches"><div><span>Released</span><strong>LED off</strong></div><div><span>Pressed</span><strong>LED on</strong></div></div></div><p>Internal pull-ups hold a released button at a high voltage. Pressing it connects the input to ground. After this simple test worked, I added a comparison with the previous button state so the game recognizes each new press.</p></article>
           <article><h3>Reading the tempo knob</h3><div class="logic-panel" role="img" aria-label="Turning the knob changes its voltage. The analog-to-digital converter measures it. The result sets a tempo between 60 and 180 beats per minute."><div class="logic-step">Turn the knob</div><div class="logic-step">Measure its voltage with the ADC</div><div class="logic-result"><strong>60–180 BPM</strong><span>Set the beat spacing</span></div></div><p>The 12-bit analog-to-digital converter measures the potentiometer as a number from 0 to 4095. The STM32 scales that reading into the tempo range. Turning the knob toward the faster end shortens the gap between beats.</p></article>
         </div>
-        <div class="software-notes"><article><h3>An interrupt keeps time</h3><p>The SysTick interrupt advances a millisecond counter. The main loop checks that counter, reads the buttons and knob, and decides when to change the active lane. It also updates the OLED and sends the latest statistics to the ESP32.</p></article><article><h3>The website receives the results</h3><p>The ESP32 collects the incoming serial message until it reaches the end-of-line marker. It separates score from tempo and uses those values to build the webpage. Refreshing the browser requests the latest values the ESP32 has already received.</p></article></div>
+        <div class="software-notes"><article><h3>An interrupt keeps time</h3><p>The SysTick interrupt advances a millisecond counter. The main loop checks that counter, reads the buttons and knob, and decides when to change the active lane. It also updates the OLED and sends the latest statistics to the ESP32.</p></article><article><h3>Scoring stays on the STM32</h3><p>The STM32 judges each new button press against its own beat clock and the active LED lane before reporting the score. The ESP32 handles browser requests and presents those completed results. This keeps the game's timing decisions beside its physical inputs.</p></article></div>
         <article class="challenge-note" aria-labelledby="challenge-title"><p class="eyebrow">Challenge and solution</p><h3 id="challenge-title">Keeping programming and game communication separate.</h3><p>ESP32 uploads failed when the STM32 communication wires were attached to the ESP32’s primary RX and TX pins. Those pins also serve the USB serial programming connection.</p><p>I moved the game connection to the ESP32’s second UART on <strong>GPIO16 and GPIO17</strong>, with a shared ground between the boards. That gave the game its own serial connection and left the USB serial path available for programming.</p></article>
-        <aside class="scope-note" aria-labelledby="scope-title"><h3 id="scope-title">Current scope and the course requirement</h3><p>This prototype uses one analog input: the potentiometer. Score comes from button events, and tempo comes from the knob. <strong>The course requirement for two independent analog sensor inputs still needs a second sensor and its web display.</strong></p><p>A future extension would let the ESP32 request a fresh pair of analog readings from the STM32 whenever the webpage asks for data. Updating the OLED after each request is the optional part of the assignment; the current OLED updates when its displayed statistics change.</p></aside>
         <div class="end-actions screen-only"><button class="button" id="print-page" type="button">Print this page</button><a class="text-link" href="index.html">All projects</a><a class="text-link" href="#overview">Back to overview</a></div>
         <p class="credits">Project and photographs by Evan Sheidow. Demonstration recorded from the physical prototype. Timing examples describe the programmed settings rather than measured latency.</p>
       </div>

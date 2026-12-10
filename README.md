@@ -6,4 +6,4 @@ The site contains a portfolio homepage, a project explanation with diagrams and 
 
 GitHub Pages entry point: `index.html` at the repository root. Keep the `assets` folder alongside the HTML, CSS, and JavaScript files.
 
-The rhythm-game prototype currently has one analog input, its tempo potentiometer. Its case study identifies the additional analog sensor required by the course rubric as remaining work.
+The rhythm-game case study explains the STM32-to-ESP32 UART connection, how the ESP32 receives score and tempo updates, and how a browser retrieves the local scoreboard over Wi-Fi.

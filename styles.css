@@ -28,3 +28,20 @@
 .challenge-note strong{color:var(--fg)}
 @media(max-width:700px){.site-header .brand{font-size:1rem;gap:9px;min-width:0}.brand-bars{flex-shrink:0}.logic-panel{padding:20px;min-height:290px}.challenge-note{padding:23px 20px;margin-top:30px}.logic-branches{gap:12px}}
 @media print{.logic-panel{padding:4mm;margin-top:4mm;min-height:52mm;gap:4mm;border-radius:0}.logic-step,.logic-decision,.logic-result{padding:2mm 3mm;font-size:9pt}.logic-step::after,.logic-decision::after{height:3mm;bottom:-3.5mm}.logic-branches{gap:4mm}.logic-branches>div{padding:2mm}.logic-branches strong{font-size:10pt}.logic-branches span,.logic-result span{font-size:8pt}.logic-result strong{font-size:14pt}.challenge-note{margin-top:6mm;padding:4mm;border-radius:0;break-inside:avoid;page-break-inside:avoid}.challenge-note .eyebrow{margin-bottom:2mm}.challenge-note p:not(.eyebrow){font-size:9pt}}
+
+/* Board communication case study. */
+.site-header nav{flex-wrap:wrap;row-gap:10px}
+.communication-section{padding:78px 0;border-top:1px solid var(--line)}
+.communication-flow{padding-top:0}
+.communication-flow .system-node{min-height:124px;padding:22px}
+.communication-flow .flow-line{width:70px}
+.communication-details{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:42px}
+.communication-details p{color:var(--muted)}
+.communication-details strong{color:var(--fg)}
+.communication-section table{min-width:0;table-layout:fixed}
+.communication-section th,.communication-section td{overflow-wrap:anywhere}
+.communication-section th:first-child{width:23%}
+.communication-section .pin-table>p{font-size:.94rem;margin-top:20px}
+@media(max-width:1050px){.communication-details{gap:35px}.communication-flow .flow-line{width:40px}}
+@media(max-width:700px){.site-header nav{gap:10px 14px}.communication-section{padding-block:48px}.communication-details{grid-template-columns:1fr;gap:30px;margin-top:30px}.communication-flow .flow-line{width:2px}.communication-flow .system-node{min-height:96px;padding:17px 20px}}
+@media print{.communication-section{padding:0;border:0}.communication-flow .system-node{min-height:25mm;padding:4mm 3mm}.communication-flow .flow-line{width:10mm}.communication-details{grid-template-columns:1fr 1fr;gap:8mm;margin-top:6mm}.communication-details p{font-size:9pt}.communication-section table{font-size:8pt;margin-top:3mm}.communication-section .pin-table>p{font-size:8pt;margin-top:3mm}}
