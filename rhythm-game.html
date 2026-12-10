@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Evan Sheidow's STM32 and ESP32 rhythm game: physical button lanes, LED cues, an OLED scoreboard, and a local Wi-Fi website.">
+  <title>Rhythm Game | Evan Sheidow Engineering</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to project</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Evan Sheidow Engineering home"><span class="brand-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Evan Sheidow Engineering</a>
+    <nav aria-label="Project sections"><a href="#demo">Demo</a><a href="#build">The build</a><a href="#development">How it works</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="intro print-page" id="overview" aria-labelledby="project-title">
+      <div class="hero content-width">
+        <div class="hero-copy">
+          <p class="eyebrow">Microcontroller Interfacing / Final project</p>
+          <h1 id="project-title">An interactive<br><span>rhythm game.</span></h1>
+          <p class="lead">Four physical buttons. LED cues that set the pace. A score you can see on the OLED or check from your phone.</p>
+          <p class="hero-detail">I built this prototype to combine physical gameplay with a browser-based scoreboard. The STM32 runs the game, and the ESP32 makes its latest statistics available over local Wi-Fi.</p>
+          <div class="actions screen-only"><a class="button" href="#demo">Watch the demo</a><a class="text-link" href="#system">Explore the system</a></div>
+          <p class="byline">Built by Evan Sheidow <span>STM32 NUCLEO-F401RE + ESP32 Mini Kit</span></p>
+        </div>
+        <figure class="hero-photo"><img src="assets/hardware.jpg" width="1920" height="1440" alt="The assembled rhythm game with four buttons and LEDs connected to the STM32 Nucleo and ESP32"><figcaption>The actual prototype, with both microcontrollers connected.</figcaption></figure>
+      </div>
+      <dl class="facts content-width"><div><dt>4</dt><dd>Physical button lanes</dd></div><div><dt>60–180 <span>BPM</span></dt><dd>Tempo set by the knob</dd></div><div><dt>100 <span>ms</span></dt><dd>Programmed scoring window</dd></div></dl>
+      <div class="system content-width" id="system">
+        <div class="section-heading"><p class="eyebrow">The system</p><h2>Two boards, separate jobs.</h2><p>Inputs become game decisions on the STM32. The ESP32 turns the resulting stats into a webpage.</p></div>
+        <div class="system-flow" role="img" aria-label="Buttons and potentiometer send inputs to the STM32. It controls LED cues and the OLED, and sends score and tempo over UART to the ESP32. The ESP32 serves these statistics to a browser over Wi-Fi.">
+          <div class="system-node"><strong>Buttons + knob</strong><span>Digital and analog inputs</span></div><span class="flow-line" aria-hidden="true"></span><div class="system-node main-node"><strong>STM32</strong><span>Timing and scoring</span><small>LED cues + OLED stats</small></div><span class="flow-line" aria-hidden="true"><em>UART</em></span><div class="system-node"><strong>ESP32</strong><span>Wi-Fi web server</span></div><span class="flow-line" aria-hidden="true"><em>Wi-Fi</em></span><div class="system-node"><strong>Browser</strong><span>Score and tempo</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section print-page" id="demo" aria-labelledby="demo-title">
+      <div class="content-width">
+        <div class="section-heading"><p class="eyebrow">See it working</p><h2 id="demo-title">The prototype in action.</h2><p>The recorded demonstration shows the physical build. The phone screenshot captures the ESP32 scoreboard.</p></div>
+        <div class="demo-grid">
+          <figure class="video-figure">
+            <div class="video-shell screen-only"><video id="demo-video" controls playsinline preload="metadata" poster="assets/demo-poster.jpg" aria-label="Video demonstration of the STM32 and ESP32 rhythm game"><source src="assets/demo.mp4" type="video/mp4">Your browser does not support embedded video. <a href="assets/demo.mp4">Open the demonstration video</a>.</video></div>
+            <div class="print-only printed-video"><img src="assets/demo-poster.jpg" alt="Still frame from the recorded rhythm-game demonstration"><p><strong>Video demonstration</strong><br>Open the website and select the video to play the recording.</p></div>
+            <figcaption><span id="video-length">56 sec</span>. Hardware demonstration, trimmed to keep the focus on the prototype. Original audio retained. <a class="screen-only" href="assets/demo.mp4" download>Download video</a></figcaption>
+          </figure>
+          <div class="demo-side">
+            <figure class="phone-figure"><img src="assets/website.png" width="1179" height="2556" alt="Phone screenshot of the local ESP32 webpage showing score 22 and tempo 91 BPM"><figcaption>Actual webpage capture: 22 points at 91 BPM.</figcaption></figure>
+            <p>The ESP32 creates the <strong>Evan</strong> Wi-Fi network. A browser connects to <strong>192.168.4.1</strong> and retrieves the latest received stats when the player selects <strong>Refresh score</strong>.</p>
+          </div>
+        </div>
+        <div class="timing-explorer" aria-labelledby="timing-title">
+          <div class="timing-copy"><h3 id="timing-title">What counts as a hit?</h3><p>A new press on the matching lane earns one point during the first 100 ms of its beat. Holding the button does not repeatedly score.</p><p class="muted">Move the example slider to see how tempo changes the gap between beats. This illustration does not control the physical game.</p></div>
+          <div class="timing-controls">
+            <label class="screen-only" for="example-tempo">Example tempo <output id="tempo-output" for="example-tempo">120 BPM</output></label>
+            <input class="screen-only" id="example-tempo" type="range" min="60" max="180" value="120" step="1">
+            <div class="timing-values"><p><strong id="interval-value">500 ms</strong><span>Between beats</span></p><p><strong>100 ms</strong><span>Valid press window</span></p></div>
+            <div class="timeline" aria-hidden="true"><span id="hit-window">LED on</span></div>
+            <div class="timeline-labels"><span>Beat starts</span><span>Next beat</span></div>
+            <p class="formula">A faster tempo brings the beats closer together.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="build-section print-page" id="build" aria-labelledby="build-title">
+      <div class="content-width">
+        <div class="section-heading"><p class="eyebrow">The hardware</p><h2 id="build-title">From breadboard to scoreboard.</h2><p>The buttons and LEDs form four lanes. The potentiometer adjusts tempo, while the OLED provides feedback beside the game.</p></div>
+        <div class="build-gallery"><figure><a href="assets/controls.jpg"><img src="assets/controls.jpg" width="1920" height="1440" alt="Close-up of the red, yellow, green and blue button lanes, LEDs with series resistors, and tempo potentiometer" loading="lazy"></a><figcaption>Four button lanes, LED cues and the 10 kΩ tempo knob.</figcaption></figure><figure><a href="assets/oled.jpg"><img src="assets/oled.jpg" alt="The prototype's OLED screen displaying its game statistics" loading="lazy"></a><figcaption>The OLED shows BPM above score, using larger digits.</figcaption></figure></div>
+        <div class="hardware-details"><div><h3>Power and communication</h3><p>One USB cable supplies the Nucleo. Its 5 V rail connects to the ESP32’s VCC input, and both boards share ground. The ESP32’s onboard regulator provides its 3.3 V supply.</p><p>The boards communicate over <strong>115200 baud UART</strong>. Approximately once a second, the STM32 sends its score and tempo together. A separator keeps the two values distinct, and an end-of-line marker tells the ESP32 when the message is complete.</p></div>
+        <div class="pin-table"><h3>Signal connections</h3><table><thead><tr><th scope="col">Function</th><th scope="col">STM32 pin</th><th scope="col">Connection</th></tr></thead><tbody><tr><th scope="row">Buttons 1–4</th><td>PA1, PA4, PB0, PC1</td><td>Input to GND when pressed</td></tr><tr><th scope="row">LEDs 1–4</th><td>PA6, PA7, PA8, PC7</td><td>LEDs with series resistors</td></tr><tr><th scope="row">Potentiometer</th><td>PA0</td><td>ADC1 channel 0</td></tr><tr><th scope="row">OLED</th><td>PB8 / PB9</td><td>I2C SCL / SDA</td></tr><tr><th scope="row">Game UART TX</th><td>PA9 / D8</td><td>ESP32 IO16 RX</td></tr><tr><th scope="row">UART return wire</th><td>PA10 / D2</td><td>ESP32 IO17 TX</td></tr></tbody></table></div></div>
+      </div>
+    </section>
+
+    <section class="development-section print-page" id="development" aria-labelledby="development-title">
+      <div class="content-width">
+        <div class="section-heading"><p class="eyebrow">How it works</p><h2 id="development-title">Test a signal. Then build the game.</h2><p>I checked the inputs and outputs individually before bringing together the beat timing, scoring, display, and board-to-board messages.</p></div>
+        <div class="development-grid">
+          <article><h3>The first button test</h3><div class="logic-panel" role="img" aria-label="Read the button. If it is released, turn its LED off. If it is pressed, turn its LED on."><div class="logic-step">Read the button</div><div class="logic-decision">Is it pressed?</div><div class="logic-branches"><div><span>Released</span><strong>LED off</strong></div><div><span>Pressed</span><strong>LED on</strong></div></div></div><p>Internal pull-ups hold a released button at a high voltage. Pressing it connects the input to ground. After this simple test worked, I added a comparison with the previous button state so the game recognizes each new press.</p></article>
+          <article><h3>Reading the tempo knob</h3><div class="logic-panel" role="img" aria-label="Turning the knob changes its voltage. The analog-to-digital converter measures it. The result sets a tempo between 60 and 180 beats per minute."><div class="logic-step">Turn the knob</div><div class="logic-step">Measure its voltage with the ADC</div><div class="logic-result"><strong>60–180 BPM</strong><span>Set the beat spacing</span></div></div><p>The 12-bit analog-to-digital converter measures the potentiometer as a number from 0 to 4095. The STM32 scales that reading into the tempo range. Turning the knob toward the faster end shortens the gap between beats.</p></article>
+        </div>
+        <div class="software-notes"><article><h3>An interrupt keeps time</h3><p>The SysTick interrupt advances a millisecond counter. The main loop checks that counter, reads the buttons and knob, and decides when to change the active lane. It also updates the OLED and sends the latest statistics to the ESP32.</p></article><article><h3>The website receives the results</h3><p>The ESP32 collects the incoming serial message until it reaches the end-of-line marker. It separates score from tempo and uses those values to build the webpage. Refreshing the browser requests the latest values the ESP32 has already received.</p></article></div>
+        <article class="challenge-note" aria-labelledby="challenge-title"><p class="eyebrow">Challenge and solution</p><h3 id="challenge-title">Keeping programming and game communication separate.</h3><p>ESP32 uploads failed when the STM32 communication wires were attached to the ESP32’s primary RX and TX pins. Those pins also serve the USB serial programming connection.</p><p>I moved the game connection to the ESP32’s second UART on <strong>GPIO16 and GPIO17</strong>, with a shared ground between the boards. That gave the game its own serial connection and left the USB serial path available for programming.</p></article>
+        <aside class="scope-note" aria-labelledby="scope-title"><h3 id="scope-title">Current scope and the course requirement</h3><p>This prototype uses one analog input: the potentiometer. Score comes from button events, and tempo comes from the knob. <strong>The course requirement for two independent analog sensor inputs still needs a second sensor and its web display.</strong></p><p>A future extension would let the ESP32 request a fresh pair of analog readings from the STM32 whenever the webpage asks for data. Updating the OLED after each request is the optional part of the assignment; the current OLED updates when its displayed statistics change.</p></aside>
+        <div class="end-actions screen-only"><button class="button" id="print-page" type="button">Print this page</button><a class="text-link" href="index.html">All projects</a><a class="text-link" href="#overview">Back to overview</a></div>
+        <p class="credits">Project and photographs by Evan Sheidow. Demonstration recorded from the physical prototype. Timing examples describe the programmed settings rather than measured latency.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer content-width"><span>Evan Sheidow Engineering</span><span>STM32 NUCLEO-F401RE + ESP32</span></footer>
+</body>
+</html>

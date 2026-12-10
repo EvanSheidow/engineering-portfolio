@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Evan Sheidow's engineering project journal: hardware builds, working prototypes, and lessons from testing them.">
+  <title>Evan Sheidow Engineering | Project Journal</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body class="portfolio-home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Evan Sheidow<br><small>Engineering</small></span></a>
+    <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">About</a></nav>
+  </header>
+  <main id="main">
+    <section class="portfolio-intro content-width" aria-labelledby="intro-title">
+      <p class="eyebrow">An engineering project journal</p>
+      <h1 id="intro-title">From an idea<br>to <span>something that works.</span></h1>
+      <p class="portfolio-lead">I'm Evan Sheidow. This is where I document what I build, how it works, and what I learn along the way.</p>
+      <a class="button" href="#projects">Explore my projects</a>
+    </section>
+    <section class="portfolio-projects content-width" id="projects" aria-labelledby="projects-title">
+      <div class="portfolio-section-heading"><p class="eyebrow">The project journal</p><h2 id="projects-title">Built. Tested. Explained.</h2></div>
+      <article class="featured-project">
+        <a class="project-photo" href="rhythm-game.html" aria-label="Read about the STM32 and ESP32 rhythm game"><img src="assets/hardware.jpg" width="1920" height="1440" alt="Four colored buttons and LEDs wired to an STM32 Nucleo and ESP32 on the completed rhythm-game prototype"></a>
+        <div class="project-copy">
+          <p class="eyebrow">Microcontroller Interfacing / Final project</p>
+          <h3>Two boards.<br>Four buttons.<br>Keep the beat.</h3>
+          <p>A physical rhythm game that combines LED timing cues, a tempo knob, an OLED scoreboard, and an ESP32 website you can check from your phone.</p>
+          <ul class="project-tags" aria-label="Project topics"><li>STM32</li><li>ESP32</li><li>UART</li><li>I2C</li><li>Wi-Fi</li></ul>
+          <a class="button" href="rhythm-game.html">Explore the rhythm game</a>
+        </div>
+      </article>
+      <p class="journal-note">This journal will grow with new builds and updates to projects already in progress.</p>
+    </section>
+    <section class="portfolio-about content-width" id="about" aria-labelledby="about-title">
+      <div><p class="eyebrow">About the journal</p><h2 id="about-title">Show the build.<br>Explain the thinking.</h2></div>
+      <div><p>I like projects that bring physical hardware and software together. This portfolio follows the process from an early circuit test to a working prototype.</p><p>Each project explains the goal, the hardware, how the system works, and a challenge solved during development. Photos, diagrams, and demonstrations show the result.</p></div>
+    </section>
+  </main>
+  <footer class="site-footer content-width"><span>Evan Sheidow Engineering</span><span>Projects and photographs by Evan Sheidow</span></footer>
+</body>
+</html>
