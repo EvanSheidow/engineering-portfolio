@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 464" width="1560" height="928" font-family="Consolas,monospace" fill="#192b3a">
+<title>Solder feeder circuit, simplified from the preliminary Rev B KiCad schematic</title>
+<desc>U1 uses PB10 for enable pulses, PB12 for IN1 and PB13 for IN2 on U4. The two L298N outputs power feeder motor M3. F13 supplies the motor side and F11 the logic side. Both modules share a DC ground.</desc>
+<defs>
+ <pattern id="paper" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#8b9b9f" opacity=".38"/></pattern>
+ <g id="earth" stroke="#233b4e" stroke-width="2.6" fill="none"><path d="M-20 0H20M-13 7H13M-6 14H6"/></g>
+ <g id="fuse" stroke="#233b4e" stroke-width="2.4"><path d="M-6 0h12v32H-6Z" fill="#faf9f4"/><path d="M0 -18V50"/></g>
+ <g id="end" stroke="#233b4e" fill="#faf9f4" stroke-width="2.6"><circle r="4.5"/></g>
+</defs>
+<path fill="#f0f0e9" d="M0 0H780V464H0Z"/><path fill="url(#paper)" d="M0 0H780V464H0Z"/>
+<g fill="#faf9f4" stroke="#233b4e" stroke-width="2.8">
+<path d="M40 138H204V366H40Z M352 138H564V366H352Z"/>
+<circle cx="679" cy="283" r="35"/>
+</g>
+<g stroke="#233b4e" stroke-width="2.6" fill="none">
+<path d="M406 55V138M511 55V138M122 366V403M458 366V403M564 249H621V219H679V248M564 317H621V347H679V318"/>
+<path d="M392 55H420M497 55H525"/>
+</g>
+<use href="#fuse" x="406" y="77"/><use href="#fuse" x="511" y="77"/>
+<use href="#earth" x="122" y="403"/><use href="#earth" x="458" y="403"/>
+<path stroke="#b83e23" fill="none" stroke-width="3.4" d="M204 225H352M204 271H352M204 317H352"/>
+<g fill="#b83e23" font-size="20" text-anchor="middle"><text x="278" y="215">PWM</text><text x="278" y="261">Direction</text><text x="278" y="307">Direction</text></g>
+<g text-anchor="middle" font-size="23">
+<text x="406" y="40" font-size="20">+5 V</text><text x="511" y="40" font-size="20">+V FEED</text>
+<text x="122" y="120">U1</text><text x="327" y="129">U4</text><text x="679" y="154">M3</text>
+<text x="679" y="183" font-size="20">Feed motor</text>
+<text x="122" y="175" font-size="23" font-weight="bold">NUCLEO</text>
+<text x="122" y="198" font-size="18">F446RE</text>
+<text x="458" y="201" font-size="25" font-weight="bold">L298N</text>
+<text x="679" y="294" font-size="32">M</text>
+</g>
+<g font-size="20">
+<text x="353" y="100">F11</text><text x="529" y="100">F13</text>
+<text x="388" y="163">VSS</text><text x="499" y="163">VS</text>
+<text x="136" y="232">PB10</text><text x="136" y="278">PB12</text><text x="136" y="324">PB13</text>
+<text x="370" y="232">ENA</text><text x="370" y="278">IN1</text><text x="370" y="324">IN2</text>
+<text x="496" y="256">OUT1</text><text x="496" y="324">OUT2</text>
+<text x="146" y="402">0 V</text><text x="482" y="402">0 V</text>
+</g>
+<g><use href="#end" x="204" y="225"/><use href="#end" x="204" y="271"/><use href="#end" x="204" y="317"/>
+<use href="#end" x="352" y="225"/><use href="#end" x="352" y="271"/><use href="#end" x="352" y="317"/>
+<use href="#end" x="564" y="249"/><use href="#end" x="564" y="317"/>
+<use href="#end" x="122" y="366"/><use href="#end" x="458" y="366"/>
+<use href="#end" x="406" y="138"/><use href="#end" x="511" y="138"/></g>
+</svg>

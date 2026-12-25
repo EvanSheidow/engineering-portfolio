@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 500" fill="none" stroke="#343737" stroke-width="1.65">
+<title>Illustrative reflected ceiling plan with luminaires and switching paths</title>
+<defs>
+<pattern id="cross" width="7" height="7" patternTransform="rotate(32)" patternUnits="userSpaceOnUse"><path d="M0 0V7" stroke-width="2.2"/></pattern>
+<pattern id="ceil" width="60" height="60" patternUnits="userSpaceOnUse" x="30" y="29"><path d="M0 60V0H60" stroke="#707571" stroke-width="1.25"/></pattern>
+<g id="light">
+<rect x="-60" y="-30" width="120" height="60" fill="#f6f4ec" stroke-width="2.2"/>
+<path d="M-59 29L59-29M-59-29L59 29"/><rect x="-17" y="-11" width="34" height="22" stroke="none" fill="#f6f4ec"/>
+<text x="0" y="6" fill="#2a302f" stroke="none" text-anchor="middle" font-size="18" font-family="monospace">A</text></g>
+<g id="door"><path d="M0 0v-117h-5V0M0-117A117 117 0 0 1 117 0" stroke-width="1.9"/></g>
+<g id="lamp"><circle r="14" fill="#f6f4ec"/><path d="M-10 -10L10 10m0-20L-10 10"/></g>
+<g id="switch"><circle r="14" stroke="#b73117" stroke-width="2.5" fill="#efece2"/><text x="-6" y="6" font-family="monospace" fill="#b73117" stroke="none" font-size="19">S</text></g>
+</defs>
+<path d="M0 0H840V500H0Z" fill="#e8e6dc" stroke="none"/>
+<path d="M90 29h540v360H90Z M659 29h210v360H659Z" fill="url(#ceil)" stroke="none"/>
+<path stroke-width="3" d="M0 0h840v29H659v360h39v23H540v-23h90V29H90v360h65v23H0v-23h65V29H0ZM272 389H425V412H272Z M815 389h30v23h-30Z" fill="url(#cross)"/>
+<path d="M0 10h840M0 19h840M0 420h840M60 29v355M635 29v355M653 29v355M279 397h134m138 0h68"/>
+<use href="#door" x="155" y="389"/><use href="#door" transform="translate(540 389) scale(-1 1)"/><use href="#door" x="698" y="389"/>
+<g stroke="#bf3a21" stroke-width="2.9" stroke-dasharray="12 5">
+<path d="M135 365Q79 289 180 239Q270 196 360 239T541 239Q655 255 561 366M180 239Q135 177 180 119Q269 55 360 119T540 119Q588 175 540 239M360 119Q306 172 360 239M681 360Q650 240 750 240Q693 163 750 119"/>
+</g>
+<use href="#light" x="180" y="119"/><use href="#light" x="360" y="119"/><use href="#light" x="540" y="119"/>
+<use href="#light" x="180" y="239"/><use href="#light" x="360" y="239"/><use href="#light" x="540" y="239"/>
+<use href="#lamp" x="750" y="119"/><use href="#lamp" x="750" y="239"/><use href="#switch" x="135" y="365"/><use href="#switch" x="562" y="365"/><use href="#switch" x="681" y="365"/>
+<g font-family="monospace" fill="#333531" font-size="18" text-anchor="middle" stroke="none">
+<text x="350" y="318">CLASSROOM</text><text x="350" y="345">102</text><text x="778" y="318">STORAGE</text><text x="778" y="345">103</text></g>
+<path d="M326 324h48v28h-48zM754 324h48v28h-48z"/>
+<path d="M0 466H840" stroke-dasharray="22 5 3 5"/>
+<use href="#lamp" x="58" y="466"/><use href="#lamp" x="343" y="466"/><use href="#lamp" x="630" y="466"/>
+<g stroke="#bd361f" stroke-width="2.4"><path d="M405 212L448 188H620"/><circle cx="405" cy="212" r="3" fill="#bd361f"/></g>
+<rect x="449" y="164" width="167" height="22" fill="#e8e6dc" stroke="none"/>
+<text x="454" y="181" font-size="16" stroke="none" fill="#ab2e18" font-family="monospace">FIXTURE TYPE A</text>
+</svg>
