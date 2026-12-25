@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How our senior capstone team simplified the travel of a soldering iron and tackled a wire feed that kept jamming.">
+<meta name="theme-color" content="#f8f7f2">
+<title>Automated soldering machine | Evan Sheidow</title>
+<link rel="icon" type="image/svg+xml" href="assets/es.svg">
+<link rel="stylesheet" href="site.css">
+
+<script defer src="site.js"></script>
+</head>
+<body id="top" class="case capstone">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+ <a class="mark" href="index.html" aria-label="Evan Sheidow home"><img src="assets/es.svg" width="65" height="38" alt=""><span>Evan Sheidow</span></a>
+ <nav aria-label="Main"><a href="index.html#projects" aria-current="page">Projects</a><a href="index.html#internship">Internship</a><a href="index.html#about">About</a><a class="github" href="https://github.com/EvanSheidow" aria-label="Evan Sheidow on GitHub" title="GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.57.1.78-.25.78-.55v-2.14c-3.19.69-3.86-1.36-3.86-1.36-.52-1.33-1.27-1.68-1.27-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.24.73-1.53-2.55-.29-5.23-1.27-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.91 10.91 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.38-5.25 5.67.42.36.78 1.05.78 2.12v3.16c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></svg></a></nav>
+</header>
+<main id="main" class="wrap">
+<article><div class="lead">
+<div><div class="trail"><a href="index.html#projects">Projects</a><span>Senior capstone · In progress</span></div>
+<h1>Automated soldering machine</h1><p>Our team at Western Carolina inherited a machine that could already solder a coil assembly. My job is to work out how to control the motors that carry the iron from joint to joint, feed the solder and clean the tip along the way.</p></div>
+<figure><img width="840" height="500" src="assets/gantry.svg" alt="Concept drawing with an X rail and Z lift above the workpiece and tip cleaner"><figcaption>Our proposed layout puts the sensor fixture and the tip cleaner on the same line of travel.</figcaption></figure></div><section class="story" id="motion"><h2>Why we dropped an axis</h2><div class="copy">
+<p>The previous team had also built a fixture for a temperature sensor, but the machine didn’t have a cycle for that part yet. As we worked out how to handle both assemblies, we had to decide where the iron needed to go between joints.</p>
+<p>In our first layout, the iron moved horizontally and vertically, and a third motor moved the base underneath it. Once we lined up the workpiece and the tip cleaner, we could leave the base in place. To reach the cleaner, the iron just has to lift clear of the part and travel along a single rail.</p>
+<p>That change let me take a motor, a driver and a set of control signals out of the electrical design. The two NEMA 14 steppers left in the plan handle horizontal travel and vertical lift.</p>
+<figure class="motion">
+ <svg viewBox="0 0 580 229" role="img" aria-label="Proposed cleaning cycle. The iron lifts, crosses the rail, then dips into a rotating cup of brass wool.">
+ <g stroke="currentColor" stroke-width="2.3" fill="none" stroke-linejoin="round">
+  <path d="M38 32H542V47H38Z M51 39h478M38 183h504M77 182v-25h115v25m-93-25v-10h71v10m-45-10v-5h20v5"/>
+  <path d="M135 142V102H445V141" stroke="#be4023" stroke-width="1.8" stroke-dasharray="6 5"/>
+  <path fill="#b3b5af" d="M397 181v-6h96v6zM432 174v-15h26v15z"/>
+  <path d="M402 143v16c0 14 86 14 86 0v-16Z" fill="#e5e4dd"/>
+  <ellipse cx="445" cy="143" rx="43" ry="11" fill="#f6d38d"/>
+  <g transform="translate(445 142) scale(1 .29)">
+   <defs><clipPath id="cup-rim"><circle r="39"/></clipPath></defs>
+   <g class="wool" clip-path="url(#cup-rim)" stroke-width="3.3">
+    <circle r="39" fill="#ddb059" stroke="#946017"/>
+    <path stroke="#864e16" d="M-31 -13q7 27 29 7t21 11-26 13 1-33 25 4-39 32m5-58q-9 42 27 38t-18 20-16-26 22 14-21-12"/>
+    <path stroke="#ffe1a0" d="M-29 18q-12-40 17-36t-9 37 41-9-39 5 24-43m-27 4 13 43q10 31 28-18t-24 9 41-8"/>
+    <path d="M-34 1a34 34 0 0 1 18-30m10 62q22 5 36-18" stroke="#74451b" stroke-width="5"/>
+    <circle cx="14" cy="-25" r="5" fill="#fff6d6" stroke="none"/>
+   </g>
+  </g>
+  <path class="index-mark" stroke="#b53a1b" stroke-width="5.5" d="M445 156v11"/>
+  <g class="head"><path fill="#383a35" d="M108 23h54v33h-54z"/><g class="tip"><path fill="#f8f7f2" d="M122 35h26v65h-26z"/><path d="M125 46h20m-20 6h20m-20 6h20m-20 6h20"/><path fill="#d43c1e" d="M130 100h10v22l-5 20-5-20z"/></g></g>
+  <path d="M405 146q38 15 80 0" stroke="#aa6d17" stroke-width="3.2"/>
+  <path class="motion-still" d="M490 116c20 3 32 18 9 28m1-10-3 11 11 2" stroke="#aa401e" stroke-width="3" visibility="hidden"/>
+ </g>
+ <g font-size="19" fill="currentColor" text-anchor="middle"><text x="135" y="212">Workpiece</text><text x="445" y="212">Tip cleaner</text></g>
+ </svg>
+ <div class="cycle"><button type="button" data-station="0" aria-pressed="true">Solder</button><button type="button" data-station="1" aria-pressed="false">Lift</button><button type="button" data-station="2" aria-pressed="false">Move</button><button type="button" data-station="3" aria-pressed="false">Clean</button></div>
+ <figcaption aria-live="polite">The tip is on the joint. Select a step to follow the iron to the cleaner.</figcaption>
+</figure></div></section><section class="story" id="feeder"><h2>Testing the solder feed location</h2><div class="copy">
+<p>When we tested the original feeder, we found we could run its motor and still get no solder at the joint. The wire had a long way to go from the drive to the iron. If it met resistance along the way, it could bow out and buckle until it jammed.</p>
+<p>We moved the feeder closer to the iron in the revised layout. With a shorter stretch of wire to push, there’s less room for it to buckle, which should make jams less frequent.</p>
+<p>To see how much that change helps, I’d run the same feed command repeatedly at both locations, measure how much solder actually reaches the tip and count how often we have to clear a jam. That comparison is still ahead of us.</p></div></section><section class="story" id="schematic"><h2>What drives the feeder?</h2><div class="copy">
+<p>We kept the existing feed motor and its L298N driver. That means we can try the new mounting position without also changing the hardware that pushes the wire. Here’s the part of my KiCad drawing that connects the controller to that motor.</p>
+<figure class="drive">
+ <a href="assets/feed-drive.svg" data-pswp-width="1560" data-pswp-height="928" aria-label="Enlarge the solder feeder schematic"><img src="assets/feed-drive.svg" width="1560" height="928" alt="PB10 connects to the driver enable pin. PB12 and PB13 control the direction inputs. The L298N drives motor M3 through its two outputs."/></a>
+ <figcaption>Feeder circuit redrawn from the preliminary Rev B schematic. Select the drawing to enlarge it.</figcaption>
+</figure>
+<p>Follow the three orange lines from the Nucleo on the left. Two of them, PB12 and PB13, set which way the motor turns. The third, PB10, switches the driver on and off in quick pulses. Varying the fraction of time it’s on lets me adjust the motor’s speed.</p>
+<p>The motor gets its current through the driver’s two outputs on the right. I can control how long I run the motor, but that alone can’t tell me how much wire made it to the joint. That’s why the feed test matters.</p></div></section><section class="story" id="validation"><h2>The next bench test</h2><div class="copy">
+<p>Once the feed path is sorted out, I want to run the whole sequence several times in a row. I’ll be watching whether the iron returns to the same spot after a trip to the cleaner and whether the next joint gets the same amount of solder as the first.</p></div></section></article><aside class="more"><span>Read next</span><a href="rhythm-game.html">Four-button rhythm game</a></aside>
+</main>
+<footer class="wrap end"><span>© Evan Sheidow</span><button class="txt print" type="button">Print page</button><a href="index.html">Portfolio home</a></footer>
+</body></html>
